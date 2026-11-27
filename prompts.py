@@ -32,12 +32,7 @@ BENCHMARK_DISHES = [
     {"id": "D02", "text": "Spaghetti with red tomato sauce, grated parmesan cheese, fresh basil leaves", "style": "Modern Fine Dining", "plate": "Wide-Rim Shallow Pasta Bowl"},
     {"id": "D03", "text": "Grilled chicken breast, roasted sweet potato cubes, steamed broccoli florets", "style": "Minimalist Nordic", "plate": "White Round Ceramic Plate"},
     {"id": "D04", "text": "Beef steak slices, roasted baby potatoes, sautéed mushrooms", "style": "Modern Fine Dining", "plate": "Dark Matte Stoneware Plate"},
-    {"id": "D05", "text": "Chickpea and spinach curry with white basmati rice and chopped cilantro", "style": "Rustic Artisanal", "plate": "Wide-Rim Shallow Pasta Bowl"},
-    {"id": "D06", "text": "Scrambled eggs, toasted sourdough bread, sliced avocado, cherry tomatoes", "style": "Minimalist Nordic", "plate": "White Round Ceramic Plate"},
-    {"id": "D07", "text": "Pan-fried tofu, stir-fried bell peppers, jasmine rice, sesame seeds", "style": "Minimalist Nordic", "plate": "Dark Matte Stoneware Plate"},
-    {"id": "D08", "text": "Creamy mushroom risotto with shaved parmesan and black pepper", "style": "Modern Fine Dining", "plate": "Wide-Rim Shallow Pasta Bowl"},
-    {"id": "D09", "text": "Warm chocolate brownie, vanilla ice cream scoop, sliced fresh strawberries", "style": "Rustic Artisanal", "plate": "White Round Ceramic Plate"},
-    {"id": "D10", "text": "Greek yogurt, rolled oats, blueberries, sliced banana, drizzle of honey", "style": "Rustic Artisanal", "plate": "Wide-Rim Shallow Pasta Bowl"},
+    {"id": "D05", "text": "Chickpea and spinach curry with white basmati rice and chopped cilantro", "style": "Rustic Artisanal", "plate": "Wide-Rim Shallow Pasta Bowl"}
 ]
 
 
