@@ -57,4 +57,5 @@ def build_shared_prefix(dish_text: str, plate_type: str) -> str:
 def build_condition_a_prime_prompt(user_dish_input: str, style: str, plate_type: str) -> str:
     """Condition A' (Matched Control): same prefix and style as B, NO LLM layout phrase."""
     style_desc = STYLE_GUIDES.get(style, STYLE_GUIDES["Minimalist Nordic"])
-    return f"{build_shared_prefix(user_dish_input, plate_type)} {style_desc}."
+    return (f"Editorial food photography on a {plate_type}, {style_desc}: "
+        f"{user_dish_input}. Strictly ONLY listed ingredients, no extra garnishes.")

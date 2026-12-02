@@ -92,8 +92,8 @@ def generate_llm_plan(
 
         # Put strict fidelity constraint FIRST so CLIP never drops it
         raw_prompt = (
-            f"{build_shared_prefix(user_dish_input, plate_type)} "
-            f"{layout_phrase} {style_desc}."
+            f"{layout_phrase}, served on {plate_type}: "
+            f"{parsed_ing}. Strictly ONLY listed ingredients, no extra garnishes, {style_desc}."
         )
         plan["raw_prompt_tokens"] = count_clip_tokens(raw_prompt)
         plan["was_truncated"] = plan["raw_prompt_tokens"] > 74
@@ -122,7 +122,7 @@ def render_image(prompt: str, seed: int) -> Image.Image:
     result = pipe(
         prompt=safe_prompt,
         num_inference_steps=4,
-        guidance_scale=0.0,
+        guidance_scale=1.0,
         width=512,
         height=512,
         generator=generator,
