@@ -8,14 +8,17 @@ from prompts import (
     build_condition_a_prime_prompt,
 )
 
-DEMO_EXAMPLES = [[d["text"], d["style"], d["plate"], "manifesto", 42] for d in BENCHMARK_DISHES[:4]]
+DEMO_EXAMPLES = [
+    [d["text"], d["style"], d["plate"], "manifesto", 42] for d in BENCHMARK_DISHES[:4]
+]
 
 
 def format_score(score_dict: dict) -> str:
     return (
-        f"Ingredient Fidelity: {score_dict.get('ingredient_fidelity', 0)}/5 | "
+        f"Extras: {score_dict.get('detected_extras', 'none')} | "
+        f"Fidelity: {score_dict.get('ingredient_fidelity', 0)}/5 | "
         f"Balance: {score_dict.get('compositional_balance', 0)}/5 | "
-        f"Reproducibility: {score_dict.get('reproducibility', 0)}/5 "
+        f"Repro: {score_dict.get('reproducibility', 0)}/5 "
         f"(Total: {score_dict.get('total_score', 0)}/15)\n"
         f"Critique: {score_dict.get('critique', '')}"
     )
@@ -41,7 +44,9 @@ def run_demo_comparison(dish_text, style, plate_type, grounding, seed):
     b_score = score_plating_image(parsed_ing, b_img)
 
     # Condition C: Plan + Critic (Best of N=3 seeds)
-    c_img, c_score, _ = run_condition_c_critic(b_prompt, parsed_ing, base_seed=seed, n_candidates=3)
+    c_img, c_score, _ = run_condition_c_critic(
+        b_prompt, parsed_ing, base_seed=seed, n_candidates=3
+    )
 
     spatial_claims = "\n".join(f"- {feat}" for feat in plan.get("spatial_features", []))
     steps_md = (
@@ -136,6 +141,7 @@ def build_demo() -> gr.Blocks:
                 prompt_inspector,
             ],
         )
+
     return demo
 
 
